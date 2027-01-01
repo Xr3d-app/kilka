@@ -3,22 +3,38 @@ import math
 
 TurR = turtle.Turtle()
 TurR.speed(0)
+
+'''
 TurL = turtle.Turtle()
 TurL.speed(0)
 TurL.left(180)
-Elena = 80
+'''
+Elena = 1
 a = 0
 rot = 0
 den = 0.1
+pden = 1
 ao = 0
 an = 0
+
 d = turtle.Turtle()
 d.speed(0)
 ox = [1,0]
 x = 0
-
+phi = 0
+#Декарта
 def len (a):
     return (a[0]**2+a[1]**2)**0.5
+
+#Эта функция будет искать длину вектора в порке
+def plen(a):
+    return (a[0]**2+a[1]**2-2*a[0]*a[1]*math.cos(pden))**0.5
+
+#Эта функцияя будет находить значение направления вектора в порке
+def pdir(a,b):
+    return a[0] + math.atan2(b[1]*math.sin(pden), b[1]*math.cos(pden)-a[1])
+
+
 
 def alpha(a,b):
     lna = len(a)
@@ -27,8 +43,8 @@ def alpha(a,b):
     return (alp*180)/math.pi
 
 
-def f (a):
-    return math.cos(a)
+def f (x):
+    return math.cos(x)
 
 
 
@@ -39,6 +55,7 @@ def sgn(x):
         return(0)
     if x < 0:
         return(-1)
+
 
 for i in range(4):
     for i in range(30):
@@ -51,6 +68,23 @@ for i in range(4):
     d.goto(0,0)
     d.left(90)
 
+
+for i in range(0,1000000):
+    cur = [phi, f(phi)]
+    next = [phi + pden,f(phi+pden)]
+    vplen = [cur[1],next[1]]
+    dif = [pdir(cur,next), plen(vplen)]
+    phi += pden
+    TurR.left(dif[0])
+    TurR.forward(dif[1])
+    TurR.right(dif[0])
+
+
+
+
+
+
+"""
 for i in range(0,100):
     cur = [x,f(x)]
     next = [x + den, f(x+den)]
@@ -72,7 +106,7 @@ for i in range(0,100):
     TurL.left(alp)
     TurL.forward(dist*Elena)
     TurL.right(alp)
-
+"""
 
 
 
